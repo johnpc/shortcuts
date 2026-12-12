@@ -20,6 +20,9 @@ export const CONFIG = {
   get ROOMS_API_URL() {
     return process.env.ROOMS_API_URL!;
   },
+  get MUSIC_API_URL() {
+    return process.env.MUSIC_API_URL!;
+  },
   get TESLA_API_URL() {
     return process.env.TESLA_API_URL!;
   },
@@ -28,11 +31,17 @@ export const CONFIG = {
   MAIN_MENU_ID: 'action-button-menu',
   LIGHTS_SUBMENU_ID: 'lights-submenu',
   TESLA_SUBMENU_ID: 'tesla-submenu',
+  MUSIC_SUBMENU_ID: 'music-submenu',
   SCREEN_SHARING_SUBMENU_ID: 'screen-sharing-submenu',
 } as const;
 
 // Validate required environment variables
-const requiredEnvVars = ['LIGHTS_API_URL', 'ROOMS_API_URL', 'TESLA_API_URL'] as const;
+const requiredEnvVars = [
+  'LIGHTS_API_URL',
+  'ROOMS_API_URL',
+  'MUSIC_API_URL',
+  'TESLA_API_URL',
+] as const;
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {
     throw new Error(`Missing required environment variable: ${envVar}`);
