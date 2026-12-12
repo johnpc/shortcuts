@@ -46,9 +46,9 @@ async function buildShortcut(shortcut: ShortcutDefinition): Promise<void> {
   console.log(`Building ${shortcut.name}...`);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const binaryPlist = plist.build(shortcut.data as any);
+  const xmlPlist = plist.build(shortcut.data as any);
   const rawFilename = `${shortcut.filename}-raw.shortcut`;
-  fs.writeFileSync(rawFilename, binaryPlist, 'binary');
+  fs.writeFileSync(rawFilename, xmlPlist, 'utf8');
 
   console.log(`✓ ${shortcut.name} created!`);
 
