@@ -28,6 +28,7 @@ export const CONFIG = {
   MAIN_MENU_ID: 'action-button-menu',
   LIGHTS_SUBMENU_ID: 'lights-submenu',
   TESLA_SUBMENU_ID: 'tesla-submenu',
+  SCREEN_SHARING_SUBMENU_ID: 'screen-sharing-submenu',
 } as const;
 
 // Validate required environment variables
