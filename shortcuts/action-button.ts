@@ -1,7 +1,7 @@
 import type { ShortcutDefinition } from '../types/shortcut';
 import { cameraActions } from './action-button/camera';
 import { scriptActions } from './action-button/scripts';
-import { lightsSubmenu } from './action-button/lights';
+import { fetchLightRooms, lightsSubmenu } from './action-button/lights';
 import { teslaSubmenu } from './action-button/tesla';
 import { peekActions } from './action-button/peek';
 import { ScriptName, type Script } from './action-button/types';
@@ -14,7 +14,7 @@ async function fetchScripts(): Promise<Script[]> {
 }
 
 async function buildActionButton(): Promise<ShortcutDefinition> {
-  const scripts = await fetchScripts();
+  const [scripts, rooms] = await Promise.all([fetchScripts(), fetchLightRooms()]);
 
   const scriptOrder: readonly ScriptName[] = [
     ...CONFIG.MAIN_SCRIPTS,
@@ -63,8 +63,8 @@ async function buildActionButton(): Promise<ShortcutDefinition> {
     ...cameraActions(CONFIG.MAIN_MENU_ID),
     // Main scripts (Garage, Lock/Unlock)
     ...scriptActions(mainScripts, CONFIG.MAIN_MENU_ID),
-    // Lights submenu
-    ...lightsSubmenu(CONFIG.MAIN_MENU_ID, CONFIG.LIGHTS_SUBMENU_ID),
+    // Lights submenu: All Lights + one entry per Hue room, each with its own controls
+    ...lightsSubmenu(CONFIG.MAIN_MENU_ID, CONFIG.LIGHTS_SUBMENU_ID, rooms),
     // Tesla submenu
     ...teslaSubmenu(CONFIG.MAIN_MENU_ID, CONFIG.TESLA_SUBMENU_ID),
     // Mac mini (peek screen sharing)

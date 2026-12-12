@@ -17,6 +17,9 @@ export const CONFIG = {
   get LIGHTS_API_URL() {
     return process.env.LIGHTS_API_URL!;
   },
+  get ROOMS_API_URL() {
+    return process.env.ROOMS_API_URL!;
+  },
   get TESLA_API_URL() {
     return process.env.TESLA_API_URL!;
   },
@@ -28,7 +31,7 @@ export const CONFIG = {
 } as const;
 
 // Validate required environment variables
-const requiredEnvVars = ['LIGHTS_API_URL', 'TESLA_API_URL'] as const;
+const requiredEnvVars = ['LIGHTS_API_URL', 'ROOMS_API_URL', 'TESLA_API_URL'] as const;
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {
     throw new Error(`Missing required environment variable: ${envVar}`);
