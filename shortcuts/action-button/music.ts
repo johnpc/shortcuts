@@ -25,7 +25,7 @@ const MUSIC_PLAYLISTS: readonly MusicPlaylist[] = [
   { name: "Emily's Jams", playlist: 'Emily’s jams' },
   { name: 'Country Hits', playlist: 'Country Hits' },
   { name: '90s Hits', playlist: '90s Hits' },
-  { name: '2000s Throwbacks', playlist: '2000s Throwbacks (Top 100 Hits)' },
+  { name: '00s Hits', playlist: '00s Hits' },
   { name: 'Top USA', playlist: 'Top USA' },
 ] as const;
 
