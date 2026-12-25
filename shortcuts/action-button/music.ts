@@ -27,6 +27,7 @@ const MUSIC_PLAYLISTS: readonly MusicPlaylist[] = [
   { name: '90s Hits', playlist: '90s Hits' },
   { name: '00s Hits', playlist: '00s Hits' },
   { name: 'Top USA', playlist: 'Top USA' },
+  { name: 'Sheesh Radio', playlist: 'sheesh-radio' },
 ] as const;
 
 const MUSIC_CONTROLS: readonly MusicControl[] = [
